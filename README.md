@@ -1,24 +1,13 @@
 # SketchingReality: From Freehand Scene Sketches to Photorealistic Images
 
-This is the official implementation of "SketchingReality: From Freehand Scene Sketches to Photorealistic Images", ICLR 2026, by [Ahmed Bourouis](https://ahmedbourouis.github.io/ahmed-bourouis/), [Mikhail Bessmeltsev](https://www-labs.iro.umontreal.ca/~bmpix/), and [Yulia Gryaditskaya](https://yulia.gryaditskaya.com/).
+This is the implementation of "SketchingReality: From Freehand Scene Sketches to Photorealistic Images", ICLR 2026, by [Ahmed Bourouis](https://ahmedbourouis.github.io/ahmed-bourouis/), [Mikhail Bessmeltsev](https://www-labs.iro.umontreal.ca/~bmpix/), and [Yulia Gryaditskaya](https://yulia.gryaditskaya.com/).
 
-[Project webpage](https://ahmedbourouis.github.io/SketchingReality_ICLR26/) | [Paper](https://arxiv.org/abs/2602.14648) | [OpenReview](https://openreview.net/forum?id=g5QqkCLbog)
+[Project webpage](https://ahmedbourouis.github.io/SketchingReality_ICLR26/) | [Paper](https://arxiv.org/abs/2602.14648) 
 
 ![SketchingReality teaser](https://ahmedbourouis.github.io/SketchingReality_ICLR26/static/images/Teaser.png)
 
-We present a sketch-to-image framework designed for real freehand scene sketches rather than edge maps extracted from photographs. The main paper pipeline in this repository uses a Stable Diffusion 2.1 backbone, a semantic sketch encoder from Scene-Sketch-Segmentation, a modulation network trained with attention supervision, and the exact 50/50 freehand-synthetic batch composition described in the paper.
+We present a sketch-to-image framework designed for human-drawen freehand scene sketches. The main pipeline uses a Stable Diffusion 2.1 backbone, a semantic sketch encoder from Scene-Sketch-Segmentation, a modulation network trained with attention supervision, and 50/50 freehand-synthetic batch composition.
 
-
-## Overview
-
-The paper method exposed in this repository is the SD2.1 training and inference path used for the ICLR 2026 model.
-
-- Stable Diffusion 2.1 backbone at 512x512 resolution
-- Semantic sketch features from the Scene-Sketch-Segmentation encoder
-- Modulation network with scale and shift maps applied to the denoising prediction
-- Attention supervision at 8x8, 16x16, and 32x32 decoder resolutions
-- Training on the top 10% of diffusion timesteps only
-- Exact 50% freehand and 50% synthetic sketches per batch
 
 ## Repository Structure
 
@@ -64,8 +53,6 @@ Then download the checkpoint separately.
 ```text
 Scene-Sketch-Segmentation/sketch_seg_best_miou.pth
 ```
-
-The training and inference code resolves this location directly.
 
 ### Download the Dataset
 
@@ -146,8 +133,6 @@ data/organized/
 
 ### Training
 
-The paper-facing launcher is:
-
 ```bash
 bash scripts/train.sh
 ```
@@ -163,7 +148,7 @@ python scripts/train.py \
 The default paper path uses:
 
 - Stable Diffusion 2.1 (`stabilityai/stable-diffusion-2-1-base`)
-- 512x512 training resolution
+- 720x720 training resolution
 - 5000 training iterations
 - AdamW with learning rate `1e-5`
 - top 10% of diffusion timesteps during training
@@ -193,20 +178,18 @@ python scripts/inference.py \
   --output_dir outputs/inference_test
 ```
 
-Inference follows the paper setup: DDIM sampling with 50 steps, and modulation is applied only on the top 10% of diffusion timesteps.
+Inference follows DDIM sampling with 50 steps, and modulation is applied only on the top 10% of diffusion timesteps.
 
 ## Citation
 
 If you find this useful in your research, please consider citing:
 
 ```bibtex
-@inproceedings{
-bourouis2026sketchingreality,
-title={SketchingReality: From Freehand Scene Sketches to Photorealistic Images},
-author={Ahmed Bourouis and Mikhail Bessmeltsev and Yulia Gryaditskaya},
-booktitle={The Fourteenth International Conference on Learning Representations},
-year={2026},
-url={https://openreview.net/forum?id=g5QqkCLbog}
+@article{bourouis2026sketchingreality,
+  title={SketchingReality: From Freehand Scene Sketches To Photorealistic Images},
+  author={Bourouis, Ahmed and Bessmeltsev, Mikhail and Gryaditskaya, Yulia},
+  journal={arXiv preprint arXiv:2602.14648},
+  year={2026}
 }
 ```
 
