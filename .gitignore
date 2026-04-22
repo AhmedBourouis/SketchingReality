@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+logs/
+outputs/
+visualizations/
+seg_sketch_*.out
+paper.md
+Scene-Sketch-Segmentation/
+SketchingReality_ICLR26/
+extras/
+checkpoints/
+ICLR2026_Sketch_Generation.pdf
